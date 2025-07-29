@@ -8,7 +8,18 @@ Game::Game()
 	, m_tex{ U"example/textureuv.png" }
 	, m_gameBoard{ Vec3(0, 1, 0), 3, 0.5, 3}
 {
-	boxSizes.resize(xs.size(), std::vector<Vec3>(xs.size(), Vec3{ 0.5, 0.5, 0.5 }));
+	boxSizes.resize(xs.size());
+	boxColors.resize(xs.size());
+	for(size_t i = 0; i < xs.size(); ++i)
+	{
+		boxSizes[i].resize(ys.size());
+		boxColors[i].resize(ys.size());
+		for (size_t j = 0; j < ys.size(); ++j)
+		{
+			boxSizes[i][j].resize(zs.size(), Vec3{ 0.5, 0.5, 0.5 });
+			boxColors[i][j].resize(zs.size(), Color(137, 226, 225));
+		}
+	}
 
 	if (!m_ps)
 	{
@@ -36,19 +47,21 @@ bool Game::update()
 		Ray ray = m_cam.screenToRay(Cursor::PosF());
 
 		// 4x4のボックスに対して判定
-		for (size_t i = 0; i < xs.size(); i++)
-			for (size_t j = 0; j < zs.size(); j++)
-			{
-				Box box{ Vec3{ xs[i], ys[1], zs[j] }, 0.5 };
-
-				// レイとボックスの交差判定
-				Optional<float> hit = box.intersects(ray);
-				if (hit)
+		for (size_t x = 0; x < xs.size(); x++)
+			for (size_t y = 0; y < ys.size(); y++)
+				for (size_t z = 0; z < zs.size(); z++)
 				{
-					// クリックされたボックスの処理
-					boxSizes[i][j] = Vec3{3.0, 3.0, 3.0}; // ブロックのサイズを変更
+					Box box{ Vec3{ xs[x], ys[y], zs[z] }, 0.5 };
+
+					// レイとボックスの交差判a定
+					Optional<float> hit = box.intersects(ray);
+					if (hit)
+					{
+						// クリックされたボックスの処理
+						boxSizes[x][y][z] = Vec3{3.0, 3.0, 3.0}; // ブロックのサイズを変更
+						boxColors[x][y][z] = Color(255, 0, 0); // ブロックの色を赤に変更
+					}
 				}
-			}
 	}
 
 	if (KeyTab.up()) meneFlag = !meneFlag;	// メニューの表示切り替え
@@ -58,7 +71,7 @@ bool Game::update()
 
 void Game::draw() const
 {
-	const ColorF bg{ 0.2, 0.5, 0.8 }; // 水色
+	const Color bg{ 240, 216, 152 }; // クリーム色
 	double BC = 0;
 
 	// 3D描画
@@ -67,19 +80,19 @@ void Game::draw() const
 		const ScopedCustomShader3D shader{ m_ps };
 		Graphics3D::SetPSTexture(0, m_tex);
 
-		for (size_t i = 0; i < xs.size(); i++) //4x4の位置にゲームボードを配置
-			for (size_t j = 0; j < zs.size(); j++)
+		for (size_t x = 0; x < xs.size(); x++) //4x4の位置にゲームボードを配置
+			for (size_t z = 0; z < zs.size(); z++)
 			{
-				Color ccolor = (i + j) % 2 == 0 ? ColorF(1.0) : ColorF(0.0);
-				Box{ Vec3{ xs[i], ys[0], zs[j] }, 3, 0.5, 3 }.draw(ccolor);
+				Color color = (x + z) % 2 == 0 ? ColorF(1.0) : ColorF(0.0);
+				Box{ Vec3{ xs[x], ys[0], zs[z] }, 3, 0.5, 3 }.draw(color);
 			}
 		
-		for (size_t i = 0; i < xs.size(); i++) //4x4の位置にブロックが置ける位置を可視化
-			for (size_t j = 0; j < zs.size(); j++)
-			{
-				Color ccolor = Color(137, 226, 225, 128);
-				Box{ Vec3{ xs[i], ys[1], zs[j] }, boxSizes[i][j] }.draw(ccolor);
-			}
+		for (size_t x = 0; x < xs.size(); x++) //4x4の位置にブロックが置ける位置を可視化
+			for (size_t y = 1; y < ys.size(); y++)
+				for (size_t z = 0; z < zs.size(); z++)
+				{
+					Box{ Vec3{ xs[x], ys[y], zs[z] }, 0.5 }.draw(boxColors[x][y][z]);
+				}
 
 	//	m_gameBoard.draw(ColorF(0));
 	}
