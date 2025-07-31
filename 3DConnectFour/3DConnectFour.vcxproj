@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>15.0</VCProjectVersion>
-    <ProjectGuid>{85065f71-1a34-43aa-a74b-24fdd2d8d603}</ProjectGuid>
+    <ProjectGuid>{ed2b68ca-8c56-42e8-a1a6-b66e88dc30e1}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <RootNamespace>_3DConnectFour</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
@@ -115,6 +115,8 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="App\src\Core\Game.cpp" />
+    <ClCompile Include="App\src\Player\CameraController.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -325,8 +327,11 @@
     <Xml Include="App\example\xml\test.xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="App\src\Core\Config.hpp" />
+    <ClInclude Include="App\src\Core\Game.hpp" />
+    <ClInclude Include="App\src\Player\CameraController.hpp" />
+    <ClInclude Include="App\src\Player\PlayerInput.hpp" />
     <ClInclude Include="stdafx.h" />
-    <ClInclude Include="StDefine.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App\example\obj\blacksmith.obj">
