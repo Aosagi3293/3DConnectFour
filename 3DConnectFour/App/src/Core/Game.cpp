@@ -46,6 +46,10 @@ bool Game::update()
 		// マウス座標からレイを生成
 		Ray ray = m_cam.screenToRay(Cursor::PosF());
 
+		// 最も近い交差を記録する変数
+		Optional<float> closestHit; // 最短距離
+		Point3D closestIndex;       // 最短ヒットの[x, y, z]
+
 		// 4x4のボックスに対して判定
 		for (size_t x = 0; x < xs.size(); x++)
 			for (size_t y = 0; y < ys.size(); y++)
@@ -55,13 +59,24 @@ bool Game::update()
 
 					// レイとボックスの交差判a定
 					Optional<float> hit = box.intersects(ray);
-					if (hit)
+
+					// 最初のヒット、または今までで最も近いなら記録
+
+					if (hit && (!closestHit || hit.value() < closestHit.value()))
 					{
-						// クリックされたボックスの処理
-						boxSizes[x][y][z] = Vec3{3.0, 3.0, 3.0}; // ブロックのサイズを変更
-						boxColors[x][y][z] = Color(255, 0, 0); // ブロックの色を赤に変更
+						closestHit = hit.value();
+						closestIndex = Point3D{ x, y, z };
 					}
 				}
+
+		// 最短のBoxだけに処理を適用
+		if (closestHit)
+		{
+			const auto [x, y, z] = closestIndex;
+			// クリックされたボックスの処理
+			boxSizes[x][y][z] = Vec3{ 3.0, 3.0, 3.0 }; // ブロックのサイズを変更
+			boxColors[x][y][z] = Color(255, 0, 0); // ブロックの色を赤に変更
+		}
 	}
 
 	if (KeyTab.up()) meneFlag = !meneFlag;	// メニューの表示切り替え
