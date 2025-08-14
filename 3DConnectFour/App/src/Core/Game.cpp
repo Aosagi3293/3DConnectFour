@@ -10,14 +10,38 @@ Game::Game()
 {
 	boxSizes.resize(xs.size());
 	boxColors.resize(xs.size());
-	for(size_t i = 0; i < xs.size(); ++i)
+	cellTypes.resize(xs.size());
+	for(size_t x = 0; x < xs.size(); ++x)
 	{
-		boxSizes[i].resize(ys.size());
-		boxColors[i].resize(ys.size());
-		for (size_t j = 0; j < ys.size(); ++j)
+		boxSizes[x].resize(ys.size());
+		boxColors[x].resize(ys.size());
+		cellTypes[x].resize(ys.size());
+		for (size_t y = 0; y < ys.size(); ++y)
 		{
-			boxSizes[i][j].resize(zs.size(), Vec3{ 0.5, 0.5, 0.5 });
-			boxColors[i][j].resize(zs.size(), Color(137, 226, 225));
+			boxSizes[x][y].resize(zs.size(), Vec3{ 0.5, 0.5, 0.5 });
+			boxColors[x][y].resize(zs.size(), Color(137, 226, 225));
+			cellTypes[x][y].resize(zs.size(), CellType::EmptyCell);
+
+			for (size_t z = 0; z < zs.size(); ++z)
+			{
+				if (y == 0)
+				{
+					cellTypes[x][y][z] = CellType::GameBoardCell;
+					boxColors[x][y][z] = Color(255, 255, 0);	// ゲームボードセルの色を赤に設定
+				}
+				
+				if (y == 1)
+				{
+					cellTypes[x][y][z] = CellType::PreviewBlockCell;
+					boxColors[x][y][z] = Color(0, 255, 0);	// プレビュー用のブロックセルの色を緑に設定
+				}
+
+				if (y >= 2)
+				{
+					cellTypes[x][y][z] = CellType::EmptyCell;	// 空白のセルに設定
+					boxColors[x][y][z] = Color(255, 0, 255);	// 空白セルの色を青に設定
+				}
+			}
 		}
 	}
 
@@ -52,7 +76,7 @@ bool Game::update()
 
 		// 4x4のボックスに対して判定
 		for (size_t x = 0; x < xs.size(); x++)
-			for (size_t y = 0; y < ys.size(); y++)
+			for (size_t y = 1; y < ys.size(); y++)
 				for (size_t z = 0; z < zs.size(); z++)
 				{
 					Box box{ Vec3{ xs[x], ys[y], zs[z] }, 0.5 };
@@ -67,15 +91,52 @@ bool Game::update()
 						closestHit = hit.value();
 						closestIndex = Point3D{ x, y, z };
 					}
+
+					if (cellTypes[x][y][z] == CellType::PlayerCell) continue;
+					
+					CellType below = CellType::EmptyCell;
+					if (y > 0) {
+						below = cellTypes[x][y - 1][z];
+					}
+
+					CellType current;	// 現在のセルのタイプを決定
+					if (y == 1 || below == CellType::GameBoardCell || below == CellType::PlayerCell) {
+						// ゲームボードセルまたはプレイヤーセルの下にある場合
+						current = CellType::PreviewBlockCell;
+						boxColors[x][y][z] = Color(0, 255, 0);	// プレビュー用のブロックセルの色を緑に設定
+					}
+					else if (below == CellType::PreviewBlockCell || below == CellType::EmptyCell) {
+						// プレビュー用のブロックセルまたは空白セルの下にある場合
+						current = CellType::EmptyCell;
+						boxColors[x][y][z] = Color(255, 0, 255);	// 空白セルの色を青に設定
+					}
+
+					cellTypes[x][y][z] = current;
 				}
 
 		// 最短のBoxだけに処理を適用
 		if (closestHit)
 		{
 			const auto [x, y, z] = closestIndex;
-			// クリックされたボックスの処理
-			boxSizes[x][y][z] = Vec3{ 3.0, 3.0, 3.0 }; // ブロックのサイズを変更
-			boxColors[x][y][z] = Color(255, 0, 0); // ブロックの色を赤に変更
+
+			if (cellTypes[x][y][z] == CellType::PreviewBlockCell)
+			{
+				// クリックされたボックスの処理
+				cellTypes[x][y][z] = CellType::PlayerCell;	// プレイヤーのセルに変更
+
+				// ターンのカウントを更新
+				turnCount += 1;
+
+				// プレイヤーの色を交互に変更
+				boxColors[x][y][z] = turnCount % 2 == 0 ? Color(255, 0, 0) : Color(0, 0, 255); // プレイヤーの色を交互に変更
+				boxSizes[x][y][z] = Vec3{ 3.0, 3.0, 3.0 }; // ブロックのサイズを変更
+
+				if (y < ys.size() - 1)
+				{
+					cellTypes[x][y + 1][z] = CellType::PreviewBlockCell;	// プレビューのセルに変更
+					boxColors[x][y + 1][z] = Color(0, 255, 0);	// プレビュー用のブロックセルの色を緑に設定
+				}
+			}
 		}
 	}
 
@@ -120,9 +181,65 @@ void Game::draw() const
 
 		ColorF color = ColorF(0.5, 0.65);
 
+		// メニューの表示
 		if (meneFlag == true)
 		{
 			Rect{ wStartPoint, wStartPoint, windowWidth - wStartPoint * 2, windowHeight - wStartPoint * 2 }.draw(color);
 		}
+
+		//勝利判定
+		if (checkWin())
+		{
+			// 勝利時の処理（例：メッセージ表示やゲーム終了フラグなど）
+
+			
+		}
 	}
+}
+
+bool Game::checkWin() const
+{
+	for (size_t x = 0; x < xs.size(); ++x)
+		for (size_t y = 0; y < ys.size(); ++y)
+			for (size_t z = 0; z < zs.size(); ++z)
+			{
+				// プレイヤーの駒でなければスキップ
+				if (cellTypes[x][y][z] != CellType::PlayerCell)
+					continue;
+				Color color = boxColors[x][y][z];
+
+				// 13方向すべて調べる
+				for (const auto& [dx, dy, dz] : directions)
+				{
+					bool win = true;
+					// 1つ目は(x, y, z)自身なので、2～4つ目を調べる
+					for (int step = 1; step < 4; ++step)
+					{
+						int nx = static_cast<int>(x) + dx * step;
+						int ny = static_cast<int>(y) + dy * step;
+						int nz = static_cast<int>(z) + dz * step;
+						// 盤面外なら負け
+						if (nx < 0 || ny < 0 || nz < 0 ||
+							nx >= static_cast<int>(xs.size()) ||
+							ny >= static_cast<int>(ys.size()) ||
+							nz >= static_cast<int>(zs.size()))
+						{
+							win = false;
+							break;
+						}
+
+						// PlayerCellかつ色が同じか
+						if (cellTypes[nx][ny][nz] != CellType::PlayerCell ||
+							boxColors[nx][ny][nz] != color)
+						{
+							win = false;
+							break;
+						}
+					}
+
+					if (win == true) return true; // 4つ並び発見
+				}
+			}
+
+	return false; // どこにも4つ並びがない
 }
