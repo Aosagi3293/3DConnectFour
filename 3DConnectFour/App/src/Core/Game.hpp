@@ -50,10 +50,20 @@ private:
 		-4.5, -1.5, 1.5, 4.5
 	};
 
-	std::vector < std::vector<std::vector<Vec3>>> boxSizes;
-	std::vector < std::vector<std::vector<Color>>> boxColors;
+	const std::vector<std::tuple<int, int, int>> directions = {
+		{1, 0, 0},  {0, 1, 0},  {0, 0, 1},
+		{1, 1, 0},  {1, 0, 1},  {0, 1, 1},
+		{1, -1, 0}, {1, 0, -1}, {0, 1, -1},
+		{1, 1, 1},  {1, -1, 1}, {1, 1, -1}, {1, -1, -1}
+	};
+
+	std::vector<std::vector<std::vector<Vec3>>> boxSizes;
+	std::vector<std::vector<std::vector<Color>>> boxColors;
+	std::vector<std::vector<std::vector<CellType>>> cellTypes;
 
 	bool meneFlag = false;	// メニューの表示切り替え
+
+	int turnCount = 0; // ターンカウントの初期化
 
 	int wStartPoint = 50;
 	int windowWidth = Scene::Width();
@@ -64,4 +74,5 @@ public:
 	Game();
 	bool update();
 	void draw() const;
+	bool checkWin() const;
 };
