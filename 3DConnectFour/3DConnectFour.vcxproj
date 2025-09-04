@@ -116,6 +116,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="App\src\Core\Game.cpp" />
+    <ClCompile Include="App\src\Core\Result.cpp" />
+    <ClCompile Include="App\src\Core\Title.cpp" />
     <ClCompile Include="App\src\Player\CameraController.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="stdafx.cpp">
@@ -328,7 +330,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App\src\Core\Config.hpp" />
+    <ClInclude Include="App\src\Core\Core.hpp" />
     <ClInclude Include="App\src\Core\Game.hpp" />
+    <ClInclude Include="App\src\Core\Result.hpp" />
+    <ClInclude Include="App\src\Core\Title.hpp" />
     <ClInclude Include="App\src\Player\CameraController.hpp" />
     <ClInclude Include="App\src\Player\PlayerInput.hpp" />
     <ClInclude Include="stdafx.h" />
