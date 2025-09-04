@@ -3,7 +3,9 @@
 # include "Config.hpp"
 # include "../Player/CameraController.hpp"
 
-class Game
+using App = SceneManager<String>;
+
+class Game : public App::Scene
 {
 private:
 	MSRenderTexture m_renderTexture;
@@ -43,7 +45,7 @@ private:
 	};
 
 	std::vector<double> ys = {
-		-0.25, 1.5, 3.0, 4.5, 6.0
+		-0.25, 1.5, 4.5, 7.5, 10.5
 	};
 
 	std::vector<double> zs = {
@@ -61,6 +63,13 @@ private:
 	std::vector<std::vector<std::vector<Color>>> boxColors;
 	std::vector<std::vector<std::vector<CellType>>> cellTypes;
 
+	struct Cell {
+		Vec3 pos;	// セルの位置
+		CellType type;	// セルのタイプ
+	};
+
+	Array<Cell> cells;
+
 	bool meneFlag = false;	// メニューの表示切り替え
 
 	int turnCount = 0; // ターンカウントの初期化
@@ -71,8 +80,8 @@ private:
 
 	void InitLighting() const;
 public:
-	Game();
-	bool update();
-	void draw() const;
+	Game(const InitData& init);
+	void update() override;
+	void draw() const override;
 	bool checkWin() const;
 };

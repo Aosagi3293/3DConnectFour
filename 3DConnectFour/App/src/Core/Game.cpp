@@ -1,7 +1,8 @@
 ﻿# include "Game.hpp"
 
-Game::Game()
-	: m_renderTexture{ Scene::Size(), TextureFormat::R8G8B8A8_Unorm_SRGB, HasDepth::Yes }
+Game::Game(const InitData& init)
+	: IScene{ init }
+	, m_renderTexture{ Scene::Size(), TextureFormat::R8G8B8A8_Unorm_SRGB, HasDepth::Yes }
 	, m_cam{ m_renderTexture.size(), Config::CamFOV, Config::CamInitialPostion }
 	, m_cameraController{ m_cam }
 	, m_ps{ HLSL{ U"example/shader/hlsl/forward_triplanar.hlsl", U"PS" } }
@@ -27,7 +28,6 @@ Game::Game()
 				if (y == 0)
 				{
 					cellTypes[x][y][z] = CellType::GameBoardCell;
-					boxColors[x][y][z] = Color(255, 255, 0);	// ゲームボードセルの色を赤に設定
 				}
 				
 				if (y == 1)
@@ -39,7 +39,6 @@ Game::Game()
 				if (y >= 2)
 				{
 					cellTypes[x][y][z] = CellType::EmptyCell;	// 空白のセルに設定
-					boxColors[x][y][z] = Color(255, 0, 255);	// 空白セルの色を青に設定
 				}
 			}
 		}
@@ -59,7 +58,7 @@ void Game::InitLighting() const
 	Graphics3D::SetSunDirection(Vec3{ 0.3, 1, 0.2 }.normalized());
 }
 
-bool Game::update()
+void Game::update()
 {
 	m_cameraController.update(Scene::DeltaTime());
 	Graphics3D::SetCameraTransform(m_cam);
@@ -100,7 +99,7 @@ bool Game::update()
 					}
 
 					CellType current;	// 現在のセルのタイプを決定
-					if (y == 1 || below == CellType::GameBoardCell || below == CellType::PlayerCell) {
+					if (below == CellType::GameBoardCell || below == CellType::PlayerCell) {
 						// ゲームボードセルまたはプレイヤーセルの下にある場合
 						current = CellType::PreviewBlockCell;
 						boxColors[x][y][z] = Color(0, 255, 0);	// プレビュー用のブロックセルの色を緑に設定
@@ -108,7 +107,6 @@ bool Game::update()
 					else if (below == CellType::PreviewBlockCell || below == CellType::EmptyCell) {
 						// プレビュー用のブロックセルまたは空白セルの下にある場合
 						current = CellType::EmptyCell;
-						boxColors[x][y][z] = Color(255, 0, 255);	// 空白セルの色を青に設定
 					}
 
 					cellTypes[x][y][z] = current;
@@ -129,12 +127,10 @@ bool Game::update()
 
 				// プレイヤーの色を交互に変更
 				boxColors[x][y][z] = turnCount % 2 == 0 ? Color(255, 0, 0) : Color(0, 0, 255); // プレイヤーの色を交互に変更
-				boxSizes[x][y][z] = Vec3{ 3.0, 3.0, 3.0 }; // ブロックのサイズを変更
 
 				if (y < ys.size() - 1)
 				{
 					cellTypes[x][y + 1][z] = CellType::PreviewBlockCell;	// プレビューのセルに変更
-					boxColors[x][y + 1][z] = Color(0, 255, 0);	// プレビュー用のブロックセルの色を緑に設定
 				}
 			}
 		}
@@ -142,13 +138,17 @@ bool Game::update()
 
 	if (KeyTab.up()) meneFlag = !meneFlag;	// メニューの表示切り替え
 
-	return true;
+	// 勝利判定
+	if (checkWin())
+	{
+		// 勝利時にResultシーンへ遷移
+		changeScene(U"Result");
+	}
 }
 
 void Game::draw() const
 {
 	const Color bg{ 240, 216, 152 }; // クリーム色
-	double BC = 0;
 
 	// 3D描画
 	{
@@ -167,10 +167,22 @@ void Game::draw() const
 			for (size_t y = 1; y < ys.size(); y++)
 				for (size_t z = 0; z < zs.size(); z++)
 				{
-					Box{ Vec3{ xs[x], ys[y], zs[z] }, 0.5 }.draw(boxColors[x][y][z]);
-				}
+					CellType type = cellTypes[x][y][z];
+					const Vec3 pos{ xs[x], ys[y], zs[z] };
 
-	//	m_gameBoard.draw(ColorF(0));
+					switch (type)
+					{
+					case CellType::PreviewBlockCell: // プレビュー用のブロックセル
+						Box{ pos, 0.5 }.draw(Color(0, 255, 0));
+						break;
+					case CellType::PlayerCell: // プレイヤーのセル
+						Box{ pos, 3, 3, 3 }.draw(boxColors[x][y][z]);
+						break;
+					case CellType::EmptyCell:
+						// 空白セルは描画しない
+						break;
+					}
+				}
 	}
 
 	// 2D転送
@@ -185,14 +197,6 @@ void Game::draw() const
 		if (meneFlag == true)
 		{
 			Rect{ wStartPoint, wStartPoint, windowWidth - wStartPoint * 2, windowHeight - wStartPoint * 2 }.draw(color);
-		}
-
-		//勝利判定
-		if (checkWin())
-		{
-			// 勝利時の処理（例：メッセージ表示やゲーム終了フラグなど）
-
-			
 		}
 	}
 }
