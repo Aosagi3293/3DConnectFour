@@ -1,12 +1,16 @@
 ﻿#include "Result.hpp"
+#include "Config.hpp"
 
-Result::Result(const InitData& init) : IScene{ init } {}
+Result::Result()
+{
 
-void Result::update()
+}
+
+void Result::update(SceneID& current)
 {
 	if (SimpleGUI::Button(U"リザルト画面", Vec2{ 400, 300 }))
 	{
-		changeScene(U"Title");
+		current = SceneID::Title;	// シーンをTitleに変更
 	}
 }
 

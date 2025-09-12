@@ -1,14 +1,14 @@
 ﻿#pragma once
 # include <Siv3D.hpp>
+# include "Config.hpp"
 
-using App = SceneManager<String>;
 
-class Result : public App::Scene
+class Result
 {
 private:
 
 public:
-	Result(const InitData& init);
-	void update() override;
-	void draw() const override;
+	Result();
+	void update(SceneID& current) ;
+	void draw() const ;
 };

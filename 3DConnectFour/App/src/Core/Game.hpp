@@ -3,14 +3,14 @@
 # include "Config.hpp"
 # include "../Player/CameraController.hpp"
 
-using App = SceneManager<String>;
 
-class Game : public App::Scene
+class Game
 {
 private:
 	MSRenderTexture m_renderTexture;
 	DebugCamera3D m_cam;
 	CameraController m_cameraController;
+
 
 	PixelShader m_ps;
 	Texture m_tex;
@@ -80,8 +80,8 @@ private:
 
 	void InitLighting() const;
 public:
-	Game(const InitData& init);
-	void update() override;
-	void draw() const override;
+	Game();
+	void update(SceneID& current) ;
+	void draw() const ;
 	bool checkWin() const;
 };
