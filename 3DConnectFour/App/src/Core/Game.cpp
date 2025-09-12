@@ -1,14 +1,14 @@
 ﻿# include "Game.hpp"
 
-Game::Game(const InitData& init)
-	: IScene{ init }
-	, m_renderTexture{ Scene::Size(), TextureFormat::R8G8B8A8_Unorm_SRGB, HasDepth::Yes }
-	, m_cam{ m_renderTexture.size(), Config::CamFOV, Config::CamInitialPostion }
-	, m_cameraController{ m_cam }
-	, m_ps{ HLSL{ U"example/shader/hlsl/forward_triplanar.hlsl", U"PS" } }
-	, m_tex{ U"example/textureuv.png" }
-	, m_gameBoard{ Vec3(0, 1, 0), 3, 0.5, 3}
+Game::Game()
+	: m_renderTexture{ Scene::Size(), TextureFormat::R8G8B8A8_Unorm_SRGB, HasDepth::Yes }	// レンダーテクスチャの初期化
+	, m_cam{ m_renderTexture.size(), Config::CamFOV, Config::CamInitialPostion }	// カメラの初期化
+	, m_cameraController{ m_cam }	// カメラコントローラーの初期化
+	, m_ps{ HLSL{ U"example/shader/hlsl/forward_triplanar.hlsl", U"PS" } }	// ピクセルシェーダーの初期化
+	, m_tex{ U"example/textureuv.png" }	// テクスチャの初期化
+	, m_gameBoard{ Vec3(0, 1, 0), 3, 0.5, 3 }	// ゲームボードの初期化
 {
+	// boxSizes, boxColors, cellTypesの初期化
 	boxSizes.resize(xs.size());
 	boxColors.resize(xs.size());
 	cellTypes.resize(xs.size());
@@ -48,20 +48,20 @@ Game::Game(const InitData& init)
 	{
 		throw Error{ U"Falied to load Pixel Shader." };
 	}
-	InitLighting();
+	InitLighting();	// ライティングの初期化
 }
 
 void Game::InitLighting() const
 {
-	Graphics3D::SetGlobalAmbientColor(ColorF{ 0.1 });
+	Graphics3D::SetGlobalAmbientColor(ColorF{ 0.1 });	// 環境光
 	Graphics3D::SetSunColor(ColorF{ 1.0 }); // 平方光
-	Graphics3D::SetSunDirection(Vec3{ 0.3, 1, 0.2 }.normalized());
+	Graphics3D::SetSunDirection(Vec3{ 0.3, 1, 0.2 }.normalized());	// 平方光の方向
 }
 
-void Game::update()
+void Game::update(SceneID& current)
 {
-	m_cameraController.update(Scene::DeltaTime());
-	Graphics3D::SetCameraTransform(m_cam);
+	m_cameraController.update(Scene::DeltaTime());	// カメラの更新
+	Graphics3D::SetCameraTransform(m_cam);	// カメラの設定
 	
 	// マウス左クリック時
 	if (MouseL.down())
@@ -139,10 +139,10 @@ void Game::update()
 	if (KeyTab.up()) meneFlag = !meneFlag;	// メニューの表示切り替え
 
 	// 勝利判定
-	if (checkWin())
+	if (checkWin() && KeyF.pressed())
 	{
 		// 勝利時にResultシーンへ遷移
-		changeScene(U"Result");
+		current = SceneID::Result;	// シーンをResultに変更
 	}
 }
 

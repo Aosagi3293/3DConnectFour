@@ -8,3 +8,9 @@ namespace Config
 	inline constexpr double CamFOV{ 30_deg };
 	inline constexpr Vec3 CamInitialPostion{ 10, 16, -32 };
 }
+
+enum class SceneID {
+	Title,
+	Game,
+	Result
+};

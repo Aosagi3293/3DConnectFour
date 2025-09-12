@@ -2,9 +2,8 @@
 # include <Siv3D.hpp>
 # include "Config.hpp"
 
-using App = SceneManager<String>;
 
-class Title : public App::Scene
+class Title
 {
 private:
 	MSRenderTexture m_renderTexture;
@@ -21,7 +20,7 @@ private:
 	//Transition m_exitTransition{ 0.4s, 0.2s };
 
 public:
-	Title(const InitData& init);
-	void update() override;
-	void draw() const override;
+	Title();
+	void update(SceneID& current) ;
+	void draw() const ;
 };
