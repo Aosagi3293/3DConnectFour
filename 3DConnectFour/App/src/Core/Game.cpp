@@ -1,7 +1,8 @@
 ﻿# include "Game.hpp"
 
-Game::Game()
-	: m_renderTexture{ Scene::Size(), TextureFormat::R8G8B8A8_Unorm_SRGB, HasDepth::Yes }	// レンダーテクスチャの初期化
+Game::Game(const InitData& init)
+	: IScene{ init }
+	, m_renderTexture{ Scene::Size(), TextureFormat::R8G8B8A8_Unorm_SRGB, HasDepth::Yes }	// レンダーテクスチャの初期化
 	, m_cam{ m_renderTexture.size(), Config::CamFOV, Config::CamInitialPostion }	// カメラの初期化
 	, m_cameraController{ m_cam }	// カメラコントローラーの初期化
 	, m_ps{ HLSL{ U"example/shader/hlsl/forward_triplanar.hlsl", U"PS" } }	// ピクセルシェーダーの初期化
@@ -33,7 +34,6 @@ Game::Game()
 				if (y == 1)
 				{
 					cellTypes[x][y][z] = CellType::PreviewBlockCell;
-					boxColors[x][y][z] = Color(0, 255, 0);	// プレビュー用のブロックセルの色を緑に設定
 				}
 
 				if (y >= 2)
@@ -58,7 +58,7 @@ void Game::InitLighting() const
 	Graphics3D::SetSunDirection(Vec3{ 0.3, 1, 0.2 }.normalized());	// 平方光の方向
 }
 
-void Game::update(SceneID& current)
+void Game::update()
 {
 	m_cameraController.update(Scene::DeltaTime());	// カメラの更新
 	Graphics3D::SetCameraTransform(m_cam);	// カメラの設定
@@ -139,10 +139,10 @@ void Game::update(SceneID& current)
 	if (KeyTab.up()) meneFlag = !meneFlag;	// メニューの表示切り替え
 
 	// 勝利判定
-	if (checkWin() && KeyF.pressed())
+	if (checkWin())
 	{
 		// 勝利時にResultシーンへ遷移
-		current = SceneID::Result;	// シーンをResultに変更
+		changeScene(SceneID::Result);
 	}
 }
 

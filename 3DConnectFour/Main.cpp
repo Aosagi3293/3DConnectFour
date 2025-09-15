@@ -7,47 +7,18 @@
 void Main()
 {
 	Window::Resize(1280, 720);
-//	Game game;
 	FontAsset::Register(U"TitleFont", 25, Typeface::Bold);
 
-	SceneID current = SceneID::Title;
-
-	Title title;
-	Game game;
-	Result result;
-
-	/*
 	App manager;
-	manager.add<Title>(U"Title");
-	manager.add<Game>(U"Game");
-	manager.add<Result>(U"Result");
-	manager.init(U"Title");
-*/
+	manager.add<Title>(SceneID::Title);
+	manager.add<Game>(SceneID::Game);
+	manager.add<Result>(SceneID::Result);
+	manager.init(SceneID::Title);
 
 	while (System::Update())
 	{
 		ClearPrint();	// コンソールのクリア
 
-		/*
-		if (!game.update()) break;
-		game.draw();
-		*/
-
-		//if (!manager.update()) break;
-
-		switch (current) {
-		case SceneID::Title:
-			title.update(current);
-			title.draw();
-			break;
-		case SceneID::Game:
-			game.update(current);
-			game.draw();
-			break;
-		case SceneID::Result:
-			result.update(current);
-			result.draw();
-			break;
-		}
+		if (!manager.update()) break;
 	}
 }

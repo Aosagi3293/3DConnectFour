@@ -3,12 +3,12 @@
 # include "Config.hpp"
 
 
-class Result
+class Result : public App::Scene
 {
 private:
 
 public:
-	Result();
-	void update(SceneID& current) ;
-	void draw() const ;
+	Result(const InitData& init);
+	void update() override;
+	void draw() const override;
 };

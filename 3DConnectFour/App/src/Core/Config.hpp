@@ -14,3 +14,5 @@ enum class SceneID {
 	Game,
 	Result
 };
+
+using App = SceneManager<SceneID>;
