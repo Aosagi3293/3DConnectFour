@@ -1,7 +1,8 @@
 ﻿# include "Title.hpp"
 
-Title::Title()
-	: m_renderTexture{ Scene::Size(), TextureFormat::R8G8B8A8_Unorm_SRGB, HasDepth::Yes }
+Title::Title(const InitData& init)
+	: IScene{ init }
+	, m_renderTexture{ Scene::Size(), TextureFormat::R8G8B8A8_Unorm_SRGB, HasDepth::Yes }
 	, m_cam{ m_renderTexture.size(), Config::CamFOV, Config::CamInitialPostion }
 	, m_ps{ HLSL{ U"example/shader/hlsl/forward_triplanar.hlsl", U"PS" } }
 	, m_tex{ U"example/textureuv.png" }
@@ -16,15 +17,8 @@ void Title::InitLighting() const
 	Graphics3D::SetSunDirection(Vec3{ 0.3, 1, 0.2 }.normalized());
 }
 
-void Title::update(SceneID& current)
+void Title::update()
 {
-	/*if (SimpleGUI::Button(U"ゲームスタート", Vec2{200, 250}, 200))
-	{
-		changeScene(U"Game");
-	}*/
-	// ボタンの更新
-
-	
 	{
 		m_startTransition.update(m_startButton.mouseOver());
 
@@ -37,7 +31,7 @@ void Title::update(SceneID& current)
 	// ボタンのクリック処理
 	if (m_startButton.leftClicked()) // ゲームへ
 	{
-		current = SceneID::Game;	// シーンをGameに変更
+		changeScene(SceneID::Game);
 	}
 }
 

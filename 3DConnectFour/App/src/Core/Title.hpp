@@ -3,7 +3,7 @@
 # include "Config.hpp"
 
 
-class Title
+class Title : public App::Scene
 {
 private:
 	MSRenderTexture m_renderTexture;
@@ -20,7 +20,7 @@ private:
 	//Transition m_exitTransition{ 0.4s, 0.2s };
 
 public:
-	Title();
-	void update(SceneID& current) ;
-	void draw() const ;
+	Title(const InitData& init);
+	void update() override;
+	void draw() const override;
 };
