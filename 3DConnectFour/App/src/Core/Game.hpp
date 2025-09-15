@@ -11,7 +11,6 @@ private:
 	DebugCamera3D m_cam;
 	CameraController m_cameraController;
 
-
 	PixelShader m_ps;
 	Texture m_tex;
 	Box m_gameBoard;
@@ -23,13 +22,16 @@ private:
 		EmptyCell		// 空白のセル
 	};
 
+	/*
 	std::vector<std::tuple<float, float, float>> cellSizes = {
 		{3, 0.5, 3},// ゲームボードのセル
 		{1, 1, 1},	// プレビュー用のブロック
 		{3, 3, 3},	// プレイヤーのセル
 		{0, 0, 0},	//空白のセル
 	};
+	*/
 
+	/*
 	std::vector<Color> cellColors = {
 		Color(255, 255, 255),	// 白のセルの色
 		Color(0, 0, 0),			// 黒のセルの色
@@ -37,20 +39,11 @@ private:
 		Color(255, 0, 0),	// プレイヤー1のセルの色
 		Color(0, 0, 255),	// プレイヤー2のセルの色
 	};
+	*/
 
-	Color PlayerColor = Color (137, 226, 225, 128);
-
-	std::vector<double> xs = {
-		-4.5, -1.5, 1.5, 4.5,
-	};
-
-	std::vector<double> ys = {
-		-0.25, 1.5, 4.5, 7.5, 10.5
-	};
-
-	std::vector<double> zs = {
-		-4.5, -1.5, 1.5, 4.5
-	};
+	std::vector<double> xs = { -4.5, -1.5, 1.5, 4.5, };
+	std::vector<double> ys = { -0.25, 1.5, 4.5, 7.5, 10.5 };
+	std::vector<double> zs = { -4.5, -1.5, 1.5, 4.5 };
 
 	const std::vector<std::tuple<int, int, int>> directions = {
 		{1, 0, 0},  {0, 1, 0},  {0, 0, 1},
@@ -63,12 +56,16 @@ private:
 	std::vector<std::vector<std::vector<Color>>> boxColors;
 	std::vector<std::vector<std::vector<CellType>>> cellTypes;
 
+	/*
 	struct Cell {
-		Vec3 pos;	// セルの位置
-		CellType type;	// セルのタイプ
+		Vec3 pos;
+		CellType type;
+		Color color;
 	};
-
 	Array<Cell> cells;
+	*/
+
+	Color PlayerColor = Color (137, 226, 225, 128);
 
 	bool meneFlag = false;	// メニューの表示切り替え
 
@@ -83,5 +80,5 @@ public:
 	Game();
 	void update(SceneID& current) ;
 	void draw() const ;
-	bool checkWin() const;
+	bool checkWin() const ;
 };

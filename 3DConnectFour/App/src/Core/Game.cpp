@@ -33,7 +33,6 @@ Game::Game()
 				if (y == 1)
 				{
 					cellTypes[x][y][z] = CellType::PreviewBlockCell;
-					boxColors[x][y][z] = Color(0, 255, 0);	// プレビュー用のブロックセルの色を緑に設定
 				}
 
 				if (y >= 2)
