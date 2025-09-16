@@ -150,9 +150,6 @@
     <ClCompile Include="App\src\Core\Game.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="App\src\Core\Result1.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="App\src\Core\Title.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

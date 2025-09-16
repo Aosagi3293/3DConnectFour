@@ -7,7 +7,6 @@ Game::Game(const InitData& init)
 	, m_cameraController{ m_cam }	// カメラコントローラーの初期化
 	, m_ps{ HLSL{ U"example/shader/hlsl/forward_triplanar.hlsl", U"PS" } }	// ピクセルシェーダーの初期化
 	, m_tex{ U"example/textureuv.png" }	// テクスチャの初期化
-	, m_gameBoard{ Vec3(0, 1, 0), 3, 0.5, 3 }	// ゲームボードの初期化
 {
 	// boxSizes, boxColors, cellTypesの初期化
 	boxSizes.resize(xs.size());
@@ -23,7 +22,6 @@ Game::Game(const InitData& init)
 			boxSizes[x][y].resize(zs.size(), Vec3{ 0.5, 0.5, 0.5 });
 			boxColors[x][y].resize(zs.size(), Color(137, 226, 225));
 			cellTypes[x][y].resize(zs.size(), CellType::EmptyCell);
-
 			for (size_t z = 0; z < zs.size(); ++z)
 			{
 				if (y == 0)

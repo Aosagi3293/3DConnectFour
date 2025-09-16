@@ -13,7 +13,6 @@ private:
 
 	PixelShader m_ps;
 	Texture m_tex;
-	Box m_gameBoard;
 
 	Array<Cell> m_cells;	//盤面情報
 
