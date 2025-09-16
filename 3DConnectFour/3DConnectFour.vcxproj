@@ -117,6 +117,7 @@
   <ItemGroup>
     <ClCompile Include="App\src\Core\Game.cpp" />
     <ClCompile Include="App\src\Core\Result.cpp" />
+    <ClCompile Include="App\src\Core\Result1.cpp" />
     <ClCompile Include="App\src\Core\Title.cpp" />
     <ClCompile Include="App\src\Player\CameraController.cpp" />
     <ClCompile Include="Main.cpp" />
