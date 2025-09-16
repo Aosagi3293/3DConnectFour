@@ -61,7 +61,7 @@ void Title::draw() const
 	}
 	
 	// 2D描画（フォントなど）
-	FontAsset(U"TitleFont")(U"タイトル画面").drawAt(Scene::Center(), Palette::White);
+	FontAsset(U"TitleFont")(U"ゲームタイトル").drawAt(Scene::Center(), Palette::White);
 	Scene::Rect().drawFrame(0, 0, ColorF(0, 0, 0, 0)); // 透明なフレーム
 
 }

@@ -1,5 +1,6 @@
 ﻿# pragma once
 # include <Siv3D.hpp>
+#include "GameData.hpp"
 
 namespace Config
 {
@@ -15,4 +16,4 @@ enum class SceneID {
 	Result
 };
 
-using App = SceneManager<SceneID>;
+using App = SceneManager<SceneID, GameData>;

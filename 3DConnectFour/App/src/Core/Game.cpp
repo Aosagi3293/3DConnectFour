@@ -80,7 +80,7 @@ void Game::update()
 				{
 					Box box{ Vec3{ xs[x], ys[y], zs[z] }, 0.5 };
 
-					// レイとボックスの交差判a定
+					// レイとボックスの交差判定
 					Optional<float> hit = box.intersects(ray);
 
 					// 最初のヒット、または今までで最も近いなら記録
@@ -141,6 +141,7 @@ void Game::update()
 	// 勝利判定
 	if (checkWin())
 	{
+		getData().win = turnCount % 2 == 0 ? false : true;	//自分のターン（奇数ターン）ならtrue
 		// 勝利時にResultシーンへ遷移
 		changeScene(SceneID::Result);
 	}

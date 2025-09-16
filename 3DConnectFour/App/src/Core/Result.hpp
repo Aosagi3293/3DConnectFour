@@ -6,6 +6,7 @@
 class Result : public App::Scene
 {
 private:
+	String judgeText;
 
 public:
 	Result(const InitData& init);
