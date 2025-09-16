@@ -31,7 +31,7 @@ void Title::update()
 	// ボタンのクリック処理
 	if (m_startButton.leftClicked()) // ゲームへ
 	{
-		changeScene(SceneID::Game);
+		changeScene(SceneID::Game, 0s);
 	}
 }
 

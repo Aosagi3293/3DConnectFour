@@ -15,6 +15,8 @@ private:
 	Texture m_tex;
 	Box m_gameBoard;
 
+	Array<Cell> m_cells;	//盤面情報
+
 	enum class CellType {
 		GameBoardCell,	// ゲームボードのセル
 		PreviewBlockCell,	// プレビュー用のブロック
