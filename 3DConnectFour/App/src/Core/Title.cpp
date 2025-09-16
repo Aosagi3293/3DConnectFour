@@ -4,9 +4,28 @@ Title::Title(const InitData& init)
 	: IScene{ init }
 	, m_renderTexture{ Scene::Size(), TextureFormat::R8G8B8A8_Unorm_SRGB, HasDepth::Yes }
 	, m_cam{ m_renderTexture.size(), Config::CamFOV, Config::CamInitialPostion }
+	//, m_cameraController{ m_cam }	// カメラコントローラーの初期化
 	, m_ps{ HLSL{ U"example/shader/hlsl/forward_triplanar.hlsl", U"PS" } }
 	, m_tex{ U"example/textureuv.png" }
 {
+	// boxSizes, boxColors, cellTypesの初期化
+	boxSizes.resize(xs.size());
+	boxColors.resize(xs.size());
+	for (size_t x = 0; x < xs.size(); ++x)
+	{
+		boxSizes[x].resize(ys.size());
+		boxColors[x].resize(ys.size());
+		for (size_t y = 0; y < ys.size(); ++y)
+		{
+			boxSizes[x][y].resize(zs.size(), Vec3{ 0.5, 0.5, 0.5 });
+			boxColors[x][y].resize(zs.size(), Color(137, 226, 225));
+
+			for (size_t z = 0; z < zs.size(); ++z)
+			{
+			}
+		}
+	}
+
 	InitLighting();
 }
 
@@ -19,6 +38,9 @@ void Title::InitLighting() const
 
 void Title::update()
 {
+	//m_cameraController.update(Scene::DeltaTime());	// カメラの更新
+	Graphics3D::SetCameraTransform(m_cam);	// カメラの設定
+
 	{
 		m_startTransition.update(m_startButton.mouseOver());
 
@@ -33,6 +55,17 @@ void Title::update()
 	{
 		changeScene(SceneID::Game, 0s);
 	}
+
+	angle += Scene::DeltaTime() * 0.1;
+
+	Vec3 eye{
+		target.x + radius * Cos(angle),
+		target.y + Config::CamInitialPostion.y,
+		target.z + radius * Sin(angle)
+	};
+
+	//カメラが一点を見続ける
+	m_cam.setView(eye, target);
 }
 
 void Title::draw() const
@@ -44,6 +77,13 @@ void Title::draw() const
 		const ScopedRenderTarget3D target{ m_renderTexture.clear(bg) };
 		const ScopedCustomShader3D shader{ m_ps };
 		Graphics3D::SetPSTexture(0, m_tex);
+
+		for (size_t x = 0; x < xs.size(); x++) //4x4の位置にゲームボードを配置
+			for (size_t z = 0; z < zs.size(); z++)
+			{
+				Color color = (x + z) % 2 == 0 ? ColorF(1.0) : ColorF(0.0);
+				Box{ Vec3{ xs[x], ys[0], zs[z] }, 3, 0.5, 3 }.draw(color);
+			}
 	}
 	
 	// 2D転送
