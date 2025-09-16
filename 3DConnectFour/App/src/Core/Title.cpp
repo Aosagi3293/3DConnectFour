@@ -4,7 +4,6 @@ Title::Title(const InitData& init)
 	: IScene{ init }
 	, m_renderTexture{ Scene::Size(), TextureFormat::R8G8B8A8_Unorm_SRGB, HasDepth::Yes }
 	, m_cam{ m_renderTexture.size(), Config::CamFOV, Config::CamInitialPostion }
-	//, m_cameraController{ m_cam }	// カメラコントローラーの初期化
 	, m_ps{ HLSL{ U"example/shader/hlsl/forward_triplanar.hlsl", U"PS" } }
 	, m_tex{ U"example/textureuv.png" }
 {
@@ -38,7 +37,6 @@ void Title::InitLighting() const
 
 void Title::update()
 {
-	//m_cameraController.update(Scene::DeltaTime());	// カメラの更新
 	Graphics3D::SetCameraTransform(m_cam);	// カメラの設定
 
 	{
@@ -101,7 +99,7 @@ void Title::draw() const
 	}
 	
 	// 2D描画（フォントなど）
-	FontAsset(U"TitleFont")(U"ゲームタイトル").drawAt(Scene::Center(), Palette::White);
+	FontAsset(U"TitleFont")(U"3DConnectFour").drawAt(36, m_TitleText.center(), ColorF{ 0.1 });
 	Scene::Rect().drawFrame(0, 0, ColorF(0, 0, 0, 0)); // 透明なフレーム
 
 }
