@@ -842,5 +842,8 @@
     <ClInclude Include="App\src\Core\Core.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="App\src\Core\GameData.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

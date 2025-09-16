@@ -9,15 +9,22 @@ Result::Result(const InitData& init)
 
 void Result::update()
 {
-	if (SimpleGUI::Button(U"リザルト画面", Vec2{ 400, 300 }))
+	if (getData().win == true)
+	{
+		judgeText = U"勝ち";
+	}
+	else
+	{
+		judgeText = U"負け";
+	}
+
+	if (SimpleGUI::Button(U"タイトルへ", Vec2{ 400, 300 }))
 	{
 		changeScene(SceneID::Title);
-
-		//current = SceneID::Title;	// シーンをTitleに変更
 	}
 }
 
 void Result::draw() const
 {
-	FontAsset(U"TitleFont")(U"リザルト画面").drawAt(Scene::Center(), Palette::White);
+	FontAsset(U"TitleFont")(U"貴方は : " + judgeText).drawAt(Scene::Center(), Palette::White);
 }
