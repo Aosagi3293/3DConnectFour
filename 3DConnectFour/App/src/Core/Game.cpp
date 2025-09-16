@@ -143,7 +143,7 @@ void Game::update()
 	{
 		getData().win = turnCount % 2 == 0 ? false : true;	//自分のターン（奇数ターン）ならtrue
 		// 勝利時にResultシーンへ遷移
-		changeScene(SceneID::Result);
+		changeScene(SceneID::Result, 0s);
 	}
 }
 

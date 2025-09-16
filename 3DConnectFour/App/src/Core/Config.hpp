@@ -16,4 +16,28 @@ enum class SceneID {
 	Result
 };
 
+struct Board
+{
+	Vec3 pos;	//位置
+	double size;	//サイズ
+	Color color;	//色
+};
+
+struct BoardData
+{
+	Array<Board> finalBoard;	//ボードデータ
+};
+
+struct Cell
+{
+	Vec3 pos;	//位置
+	double size;	//サイズ
+	Color color;	//色
+};
+
+struct CellData
+{
+	Array<Cell> finalCells;	//最終盤面データ
+};
+
 using App = SceneManager<SceneID, GameData>;

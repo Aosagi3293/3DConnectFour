@@ -13,7 +13,7 @@ void Main()
 	manager.add<Title>(SceneID::Title);
 	manager.add<Game>(SceneID::Game);
 	manager.add<Result>(SceneID::Result);
-	manager.init(SceneID::Title);
+	manager.init(SceneID::Title, 0s);
 
 	while (System::Update())
 	{
