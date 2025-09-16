@@ -69,7 +69,7 @@ void Result::draw() const
 	}
 
 	// 2D描画（フォントなど）
-	FontAsset(U"TitleFont")(U"勝者 : " + judgeText).drawAt(Scene::Center(), ColorF{ 0.1 });
+	FontAsset(U"TitleFont")(U"勝者 : " + judgeText).drawAt(72, m_judgeText.center(), ColorF{ 0.1 });
 	Scene::Rect().drawFrame(0, 0, ColorF(0, 0, 0, 0)); // 透明なフレーム
 
 }

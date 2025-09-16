@@ -13,7 +13,8 @@ private:
 
 	void InitLighting() const;
 
-	RoundRect m_startButton{ Arg::center(400, 300), 300, 60, 8 };
+	RoundRect m_startButton{ Arg::center(650, 600), 300, 60, 8 };
+	RoundRect m_judgeText{ Arg::center(650, 300), 300, 60, 8 };
 
 	Transition m_startTransition{ 0.4s, 0.2s };
 
