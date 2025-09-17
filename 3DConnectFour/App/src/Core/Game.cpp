@@ -144,14 +144,21 @@ void Game::update()
 		}
 	}
 
-	if (KeyTab.up()) meneFlag = !meneFlag;	// メニューの表示切り替え
-
 	// 勝利判定
 	if (checkWin())
 	{
 		getData().win = turnCount % 2 == 0 ? false : true;	//自分のターン（奇数ターン）ならtrue
-		// 勝利時にResultシーンへ遷移
-		changeScene(SceneID::Result, 0s);
+		if (!countStart)
+		{
+			countStart = true;
+			stopwatch.start();
+		}
+
+		if (stopwatch.s() > 1.0)
+		{
+			// 勝利時にResultシーンへ遷移
+			changeScene(SceneID::Result, 0s);
+		}
 	}
 }
 
@@ -205,14 +212,6 @@ void Game::draw() const
 		Graphics3D::Flush();
 		m_renderTexture.resolve();
 		Shader::LinearToScreen(m_renderTexture);
-
-		ColorF color = ColorF(0.5, 0.65);
-
-		// メニューの表示
-		if (meneFlag == true)
-		{
-			Rect{ wStartPoint, wStartPoint, windowWidth - wStartPoint * 2, windowHeight - wStartPoint * 2 }.draw(color);
-		}
 	}
 }
 

@@ -113,11 +113,12 @@ void Title::draw() const
 			m_startButton.draw(ColorF{ 1.0, m_startTransition.value() }).drawFrame(2);
 
 			const Font& boldFont = FontAsset(U"TitleFont");
-			boldFont(U"ゲームスタート").drawAt(36, m_startButton.center(), ColorF{ 0.1 });
+			boldFont(U"GameStart").drawAt(36, m_startButton.center(), ColorF{ 0.1 });
 		}
 	}
 	
 	// 2D描画（フォントなど）
+	m_TitleText.draw(Color{ 255, 255, 255, 128 });
 	FontAsset(U"TitleFont")(U"3DConnectFour").drawAt(36, m_TitleText.center(), ColorF{ 0.1 });
 	Scene::Rect().drawFrame(0, 0, ColorF(0, 0, 0, 0)); // 透明なフレーム
 
