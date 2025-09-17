@@ -14,8 +14,6 @@ private:
 	PixelShader m_ps;
 	Texture m_tex;
 
-	
-
 	std::vector<double> xs = { -4.5, -1.5, 1.5, 4.5, };
 	std::vector<double> ys = { -0.25, 1.5, 4.5, 7.5, 10.5 };
 	std::vector<double> zs = { -4.5, -1.5, 1.5, 4.5 };
@@ -37,6 +35,8 @@ private:
 	Stopwatch stopwatch{ StartImmediately::No };
 
 	int turnCount = 0; // ターンカウントの初期化
+
+	bool win = false;
 
 	int wStartPoint = 50;
 	int windowWidth = Scene::Width();

@@ -10,11 +10,11 @@ Result::Result(const InitData& init)
 	InitLighting();
 	if (getData().win == true)
 	{
-		judgeText = U"Player1";
+		judgeText = U"青";
 	}
 	else
 	{
-		judgeText = U"Player2";
+		judgeText = U"赤";
 	}
 }
 
