@@ -64,7 +64,7 @@ void Game::update()
 	Graphics3D::SetCameraTransform(m_cam);	// カメラの設定
 	
 	// マウス左クリック時
-	if (MouseL.down())
+	if (MouseL.down() && !win)
 	{
 		// マウス座標からレイを生成
 		Ray ray = m_cam.screenToRay(Cursor::PosF());
@@ -147,6 +147,8 @@ void Game::update()
 	// 勝利判定
 	if (checkWin())
 	{
+		win = true;
+
 		getData().win = turnCount % 2 == 0 ? false : true;	//自分のターン（奇数ターン）ならtrue
 		if (!countStart)
 		{
@@ -154,7 +156,7 @@ void Game::update()
 			stopwatch.start();
 		}
 
-		if (stopwatch.s() > 1.0)
+		if (stopwatch.s() > 0.5)
 		{
 			// 勝利時にResultシーンへ遷移
 			changeScene(SceneID::Result, 0s);
