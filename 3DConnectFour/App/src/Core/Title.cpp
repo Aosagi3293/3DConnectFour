@@ -26,6 +26,8 @@ Title::Title(const InitData& init)
 	}
 
 	InitLighting();
+
+	getData().board.finalBoard.clear();
 }
 
 void Title::InitLighting() const
@@ -64,6 +66,19 @@ void Title::update()
 
 	//カメラが一点を見続ける
 	m_cam.setView(eye, target);
+
+	for (size_t x = 0; x < xs.size(); x++) //4x4の位置にゲームボードを配置
+		for (size_t z = 0; z < zs.size(); z++)
+		{
+			Color color = (x + z) % 2 == 0 ? ColorF(1.0) : ColorF(0.0);
+
+			Board cell;
+			cell.pos = Vec3{ xs[x], ys[0], zs[z] };
+			cell.size = Vec3(3, 0.5, 3);
+			cell.color = color;
+
+			getData().board.finalBoard.push_back(cell);
+		}
 }
 
 void Title::draw() const
@@ -76,12 +91,16 @@ void Title::draw() const
 		const ScopedCustomShader3D shader{ m_ps };
 		Graphics3D::SetPSTexture(0, m_tex);
 
-		for (size_t x = 0; x < xs.size(); x++) //4x4の位置にゲームボードを配置
-			for (size_t z = 0; z < zs.size(); z++)
-			{
-				Color color = (x + z) % 2 == 0 ? ColorF(1.0) : ColorF(0.0);
-				Box{ Vec3{ xs[x], ys[0], zs[z] }, 3, 0.5, 3 }.draw(color);
-			}
+		for (const auto& cell : getData().board.finalBoard)
+		{
+			Box(cell.pos, cell.size).draw(cell.color);
+		}
+
+		for (const auto& cell : getData().cells.finalCells)
+		{
+			if (cell.type != CellType::PreviewBlockCell || cell.type != CellType::EmptyCell)
+				Box(cell.pos, cell.size).draw(cell.color);
+		}
 	}
 	
 	// 2D転送

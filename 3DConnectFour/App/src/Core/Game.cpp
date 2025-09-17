@@ -20,7 +20,7 @@ Game::Game(const InitData& init)
 		for (size_t y = 0; y < ys.size(); ++y)
 		{
 			boxSizes[x][y].resize(zs.size(), Vec3{ 0.5, 0.5, 0.5 });
-			boxColors[x][y].resize(zs.size(), Color(137, 226, 225));
+			boxColors[x][y].resize(zs.size(), Color(0, 0, 0));
 			cellTypes[x][y].resize(zs.size(), CellType::EmptyCell);
 			for (size_t z = 0; z < zs.size(); ++z)
 			{
@@ -47,6 +47,8 @@ Game::Game(const InitData& init)
 		throw Error{ U"Falied to load Pixel Shader." };
 	}
 	InitLighting();	// ライティングの初期化
+
+	getData().cells.finalCells.clear();
 }
 
 void Game::InitLighting() const
@@ -130,6 +132,14 @@ void Game::update()
 				{
 					cellTypes[x][y + 1][z] = CellType::PreviewBlockCell;	// プレビューのセルに変更
 				}
+
+				Cell cell;
+				cell.pos = Vec3{ xs[x], ys[y], zs[z] };
+				cell.size = 3;
+				cell.color = boxColors[x][y][z];
+				cell.type = cellTypes[x][y][z];
+
+				getData().cells.finalCells.push_back(cell);
 			}
 		}
 	}
@@ -154,14 +164,20 @@ void Game::draw() const
 		const ScopedRenderTarget3D target{ m_renderTexture.clear(bg) };
 		const ScopedCustomShader3D shader{ m_ps };
 		Graphics3D::SetPSTexture(0, m_tex);
-
+		/*
 		for (size_t x = 0; x < xs.size(); x++) //4x4の位置にゲームボードを配置
 			for (size_t z = 0; z < zs.size(); z++)
 			{
 				Color color = (x + z) % 2 == 0 ? ColorF(1.0) : ColorF(0.0);
 				Box{ Vec3{ xs[x], ys[0], zs[z] }, 3, 0.5, 3 }.draw(color);
 			}
-		
+		*/
+
+		for (const auto& cell : getData().board.finalBoard)
+		{
+			Box(cell.pos, cell.size).draw(cell.color);
+		}
+
 		for (size_t x = 0; x < xs.size(); x++) //4x4の位置にブロックが置ける位置を可視化
 			for (size_t y = 1; y < ys.size(); y++)
 				for (size_t z = 0; z < zs.size(); z++)
