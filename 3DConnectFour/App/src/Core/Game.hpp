@@ -14,14 +14,7 @@ private:
 	PixelShader m_ps;
 	Texture m_tex;
 
-	Array<Cell> m_cells;	//盤面情報
-
-	enum class CellType {
-		GameBoardCell,	// ゲームボードのセル
-		PreviewBlockCell,	// プレビュー用のブロック
-		PlayerCell,		// プレイヤーのセル
-		EmptyCell		// 空白のセル
-	};
+	
 
 	std::vector<double> xs = { -4.5, -1.5, 1.5, 4.5, };
 	std::vector<double> ys = { -0.25, 1.5, 4.5, 7.5, 10.5 };

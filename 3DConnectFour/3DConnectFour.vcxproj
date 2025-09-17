@@ -332,7 +332,6 @@
     <ClInclude Include="App\src\Core\Config.hpp" />
     <ClInclude Include="App\src\Core\Core.hpp" />
     <ClInclude Include="App\src\Core\Game.hpp" />
-    <ClInclude Include="App\src\Core\GameData.hpp" />
     <ClInclude Include="App\src\Core\Result.hpp" />
     <ClInclude Include="App\src\Core\Title.hpp" />
     <ClInclude Include="App\src\Player\CameraController.hpp" />
