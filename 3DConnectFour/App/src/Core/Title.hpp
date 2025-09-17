@@ -14,7 +14,7 @@ private:
 
 	void InitLighting() const;
 
-	RoundRect m_startButton{ Arg::center(650, 600), 300, 60, 8 };
+	RoundRect m_startButton{ Arg::center(1080, 650), 300, 60, 8 };
 	RoundRect m_TitleText{ Arg::center(650, 50), 300, 60, 8 };
 
 	Transition m_startTransition{ 0.4s, 0.2s };

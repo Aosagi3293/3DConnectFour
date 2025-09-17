@@ -33,7 +33,8 @@ private:
 
 	Color PlayerColor = Color (137, 226, 225, 128);
 
-	bool meneFlag = false;	// メニューの表示切り替え
+	bool countStart = false;
+	Stopwatch stopwatch{ StartImmediately::No };
 
 	int turnCount = 0; // ターンカウントの初期化
 
